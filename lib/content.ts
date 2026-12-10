@@ -7,7 +7,7 @@ export const business = {
   category: "Cafe",
   priceBand: "£10–20",
   rating: 4.8,
-  reviewCount: 49,
+  reviewCount: 252,
   address: {
     line1: "167 Farnham Road",
     line2: "Slough, SL1 4XP",

@@ -44,50 +44,66 @@ function Tile({
   );
 }
 
-export function Gallery({ hasStorefront }: { hasStorefront: boolean }) {
+const photos = [
+  {
+    src: "/images/people-kitchen.webp",
+    alt: `${business.name}'s chefs behind the kitchen pass with a stacked pancake plate`,
+    caption: "The kitchen",
+    objectPosition: "center 45%",
+  },
+  {
+    src: "/images/people-guest.webp",
+    alt: `A guest tucking into a pancake stack and an iced drink at ${business.name}`,
+    caption: "At the table",
+    objectPosition: "center 40%",
+  },
+  {
+    src: "/images/people-storefront.webp",
+    alt: `Welcoming guests outside the ${business.name} storefront on Farnham Road`,
+    caption: "On Farnham Road",
+    objectPosition: "70% 30%",
+  },
+];
+
+/**
+ * Three portraits of the people behind and in front of the pass. On desktop
+ * they sit in a row with the middle one dropped for rhythm; on mobile the
+ * kitchen shot leads full width with the other two side by side beneath it.
+ */
+export function Gallery() {
   return (
     <section id="gallery" className="bg-cream px-6 py-28 md:px-10 md:py-40">
       <div className="mx-auto max-w-6xl">
         <div className="mb-16 flex items-center gap-4 md:mb-20">
           <span className="h-px w-10 bg-stone/50" />
-          <p className="text-sm uppercase tracking-[0.28em] text-ink/60">A Look Inside</p>
+          <p className="text-sm uppercase tracking-[0.28em] text-ink/60">The People</p>
         </div>
 
         <StaggerHeading
-          text="The room, the light, the plate."
+          text="The kitchen, the table, the welcome."
           className="mb-16 font-display text-4xl font-light leading-tight text-ink md:mb-20 md:text-5xl"
         />
 
-        <div className="grid grid-cols-12 gap-4 md:gap-6">
-          <Tile
-            src="/images/The-HAN-Hero.png"
-            alt={`Detail of the arched limewash wall at ${business.name}`}
-            objectPosition="80% 10%"
-            sizes="(max-width: 768px) 100vw, 58vw"
-            className="col-span-12 aspect-[4/5] md:col-span-7"
-          />
-
-          <div className="col-span-12 grid grid-cols-2 gap-4 md:col-span-5 md:grid-cols-1 md:gap-6">
-            {hasStorefront && (
+        <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 md:gap-x-6">
+          {photos.map((photo, i) => (
+            <figure
+              key={photo.src}
+              className={i === 0 ? "col-span-2 md:col-span-1" : i === 1 ? "md:mt-24" : ""}
+            >
               <Tile
-                src="/images/The-han-storefront.png"
-                alt={`${business.name} storefront with illuminated sign on Farnham Road`}
-                objectPosition="center 35%"
-                sizes="(max-width: 768px) 50vw, 42vw"
-                className="aspect-square"
-                delay={0.1}
+                src={photo.src}
+                alt={photo.alt}
+                objectPosition={photo.objectPosition}
+                sizes="(max-width: 768px) 100vw, 34vw"
+                className={i === 0 ? "aspect-[4/5] md:aspect-[3/4]" : "aspect-[3/4]"}
+                delay={i * 0.1}
               />
-            )}
-
-            <Tile
-              src="/images/The-Han-Product.png"
-              alt={`Close detail of ${business.name}'s signature avocado and poached egg`}
-              objectPosition="55% 38%"
-              sizes="(max-width: 768px) 50vw, 42vw"
-              className={hasStorefront ? "aspect-square" : "col-span-2 aspect-[4/5] md:col-span-1"}
-              delay={hasStorefront ? 0.2 : 0.1}
-            />
-          </div>
+              <figcaption className="mt-4 flex items-center gap-3 text-xs uppercase tracking-[0.24em] text-ink/60">
+                <span className="h-px w-6 bg-brass" />
+                {photo.caption}
+              </figcaption>
+            </figure>
+          ))}
         </div>
       </div>
     </section>

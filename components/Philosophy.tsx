@@ -1,6 +1,7 @@
 import { Reveal } from "@/components/Reveal";
 import { StaggerHeading } from "@/components/StaggerHeading";
 import { SignWall } from "@/components/SignWall";
+import { Photo } from "@/components/Photo";
 import { business, philosophy } from "@/lib/content";
 
 const pillars = ["Halal", "Specialty coffee", "Turkish breakfast"];
@@ -76,24 +77,36 @@ export function Philosophy() {
           </Reveal>
 
           <Reveal delay={0.25}>
-            <ul className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-3 text-xs uppercase tracking-[0.2em] text-ink/70">
-              {pillars.map((p, i) => (
-                <li key={p} className="flex items-center gap-4">
-                  {i > 0 && (
-                    <span aria-hidden className="hidden h-1 w-1 rounded-full bg-brass sm:block" />
-                  )}
-                  {p}
-                </li>
-              ))}
-            </ul>
+            <div className="mt-10 flex items-end gap-6 sm:gap-8">
+              {/* Arched frame echoes the niches in the dining room wall. */}
+              <div className="relative aspect-[3/4] w-32 shrink-0 overflow-hidden rounded-t-full shadow-[0_18px_40px_-18px_rgba(23,20,15,0.45)] ring-1 ring-ink/10 sm:w-40 xl:w-44">
+                <Photo
+                  src="/images/about-portrait.webp"
+                  alt={`At a marble table inside ${business.name}, beneath the arched wall`}
+                  sizes="(max-width: 640px) 128px, 176px"
+                  objectPosition="center 22%"
+                />
+              </div>
 
-            <div className="mt-8 flex items-center gap-4 border-t border-ink/10 pt-6">
-              <span className="font-display text-2xl italic text-bronze">
-                {business.rating.toFixed(1)}
-              </span>
-              <span className="text-sm tracking-[0.05em] text-ink/70">
-                on Google · {business.reviewCount} reviews
-              </span>
+              <div className="min-w-0 flex-1">
+                <ul className="flex flex-col gap-2.5 text-xs uppercase tracking-[0.2em] text-ink/70">
+                  {pillars.map((p) => (
+                    <li key={p} className="flex items-center gap-3">
+                      <span aria-hidden className="h-1 w-1 shrink-0 rounded-full bg-brass" />
+                      {p}
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-ink/10 pt-5">
+                  <span className="font-display text-2xl italic text-bronze">
+                    {business.rating.toFixed(1)}
+                  </span>
+                  <span className="text-sm tracking-[0.05em] text-ink/70">
+                    on Google · {business.reviewCount} reviews
+                  </span>
+                </div>
+              </div>
             </div>
           </Reveal>
         </div>

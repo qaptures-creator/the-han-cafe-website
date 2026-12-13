@@ -77,16 +77,26 @@ export function Philosophy() {
           </Reveal>
 
           <Reveal delay={0.25}>
-            <div className="mt-10 flex items-end gap-6 sm:gap-8">
+            <div className="mt-10 flex items-center gap-6 sm:gap-8">
               {/* Arched frame echoes the niches in the dining room wall. */}
-              <div className="relative aspect-[3/4] w-32 shrink-0 overflow-hidden rounded-t-full shadow-[0_18px_40px_-18px_rgba(23,20,15,0.45)] ring-1 ring-ink/10 sm:w-40 xl:w-44">
-                <Photo
-                  src="/images/about-portrait.webp"
-                  alt={`At a marble table inside ${business.name}, beneath the arched wall`}
-                  sizes="(max-width: 640px) 128px, 176px"
-                  objectPosition="center 22%"
-                />
-              </div>
+              <figure className="shrink-0">
+                <div className="relative aspect-[3/4] w-32 overflow-hidden rounded-t-full shadow-[0_18px_40px_-18px_rgba(23,20,15,0.45)] ring-1 ring-ink/10 sm:w-40 xl:w-44">
+                  <Photo
+                    src="/images/about-portrait.webp"
+                    alt={`${philosophy.founder.name}, ${philosophy.founder.role.toLowerCase()} of ${business.name}, at a marble table inside the café`}
+                    sizes="(max-width: 640px) 128px, 176px"
+                    objectPosition="center 22%"
+                  />
+                </div>
+                <figcaption className="mt-4 text-center">
+                  <span className="block font-display text-xl italic leading-none text-ink">
+                    {philosophy.founder.name}
+                  </span>
+                  <span className="mt-2 block text-[0.65rem] uppercase tracking-[0.28em] text-bronze">
+                    {philosophy.founder.role}
+                  </span>
+                </figcaption>
+              </figure>
 
               <div className="min-w-0 flex-1">
                 <ul className="flex flex-col gap-2.5 text-xs uppercase tracking-[0.2em] text-ink/70">

@@ -45,7 +45,7 @@ function menuJsonLd() {
 }
 
 export default function MenuPage() {
-  const logoDimensions = getPngDimensions("images/The-han-logo.png");
+  const logoDimensions = getPngDimensions("images/The-han-logo-tight.png");
   const hasLogo = logoDimensions !== null;
 
   return (

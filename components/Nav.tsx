@@ -66,13 +66,13 @@ export function Nav({ hasLogo, logoDimensions }: NavProps) {
       <span
         role="img"
         aria-label={`${business.name} logo`}
-        className={`block h-14 shrink-0 transition-colors duration-500 md:h-16 ${
+        className={`block h-10 shrink-0 transition-colors duration-500 md:h-12 ${
           solid || open ? "bg-ink" : "bg-cream"
         }`}
         style={{
           aspectRatio: `${logoDimensions.width} / ${logoDimensions.height}`,
-          WebkitMaskImage: "url(/images/The-han-logo.png)",
-          maskImage: "url(/images/The-han-logo.png)",
+          WebkitMaskImage: "url(/images/The-han-logo-tight.png)",
+          maskImage: "url(/images/The-han-logo-tight.png)",
           WebkitMaskSize: "contain",
           maskSize: "contain",
           WebkitMaskRepeat: "no-repeat",

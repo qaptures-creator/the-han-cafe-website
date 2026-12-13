@@ -12,7 +12,7 @@ import { assetExists, getPngDimensions } from "@/lib/imageMeta";
 
 export default function Home() {
   const hasHero2 = assetExists("images/The-han-hero2.png");
-  const logoDimensions = getPngDimensions("images/The-han-logo.png");
+  const logoDimensions = getPngDimensions("images/The-han-logo-tight.png");
   const hasLogo = logoDimensions !== null;
 
   return (

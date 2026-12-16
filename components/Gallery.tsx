@@ -54,6 +54,12 @@ const photos = [
     objectPosition: "center",
   },
   {
+    src: "/images/people-kitchen-team.webp",
+    alt: `${business.name}'s chefs behind the kitchen pass with a stacked pancake plate`,
+    caption: "The kitchen",
+    objectPosition: "center 50%",
+  },
+  {
     src: "/images/people-guest.webp",
     alt: `A guest tucking into a pancake stack and an iced drink at ${business.name}`,
     caption: "At the table",
@@ -68,10 +74,12 @@ const photos = [
 ];
 
 /**
- * Three portraits of the people behind and in front of the pass. On desktop
- * they sit in a row with the middle one dropped for rhythm; on mobile the
- * brunch reel leads full width with the other two side by side beneath it.
+ * The brunch reel plus three portraits of the people behind and in front of
+ * the pass. Large screens: one row of four, every other tile dropped for
+ * rhythm. Tablets: two by two. Phones: the reel and the storefront run full
+ * width, with the kitchen and the table side by side between them.
  */
+const fullWidthOnPhone = (i: number) => i === 0 || i === photos.length - 1;
 export function Gallery() {
   return (
     <section id="gallery" className="bg-cream px-6 py-28 md:px-10 md:py-40">
@@ -86,11 +94,11 @@ export function Gallery() {
           className="mb-16 font-display text-4xl font-light leading-tight text-ink md:mb-20 md:text-5xl"
         />
 
-        <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 md:gap-x-6">
+        <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:gap-x-6 lg:grid-cols-4">
           {photos.map((photo, i) => (
             <figure
               key={photo.src}
-              className={i === 0 ? "col-span-2 md:col-span-1" : i === 1 ? "md:mt-24" : ""}
+              className={`${fullWidthOnPhone(i) ? "col-span-2 md:col-span-1" : ""} ${i % 2 === 1 ? "lg:mt-20" : ""}`}
             >
               {"video" in photo && photo.video ? (
                 <VideoTile
@@ -105,8 +113,8 @@ export function Gallery() {
                   src={photo.src}
                   alt={photo.alt}
                   objectPosition={photo.objectPosition}
-                  sizes="(max-width: 768px) 100vw, 34vw"
-                  className={i === 0 ? "aspect-[4/5] md:aspect-[3/4]" : "aspect-[3/4]"}
+                  sizes={`(max-width: 768px) ${fullWidthOnPhone(i) ? "100vw" : "50vw"}, (max-width: 1024px) 50vw, 26vw`}
+                  className={fullWidthOnPhone(i) ? "aspect-[4/5] md:aspect-[3/4]" : "aspect-[3/4]"}
                   delay={i * 0.1}
                 />
               )}

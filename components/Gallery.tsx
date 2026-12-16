@@ -46,10 +46,10 @@ function Tile({
 
 const photos = [
   {
-    src: "/images/people-kitchen.webp",
+    src: "/images/people-kitchen-team.webp",
     alt: `${business.name}'s chefs behind the kitchen pass with a stacked pancake plate`,
     caption: "The kitchen",
-    objectPosition: "center 45%",
+    objectPosition: "center 50%",
   },
   {
     src: "/images/people-guest.webp",

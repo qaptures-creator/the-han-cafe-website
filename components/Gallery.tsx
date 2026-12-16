@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { StaggerHeading } from "@/components/StaggerHeading";
 import { Photo } from "@/components/Photo";
+import { VideoTile } from "@/components/VideoTile";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 import { business } from "@/lib/content";
 
@@ -46,10 +47,11 @@ function Tile({
 
 const photos = [
   {
-    src: "/images/people-kitchen-team.webp",
-    alt: `${business.name}'s chefs behind the kitchen pass with a stacked pancake plate`,
-    caption: "The kitchen",
-    objectPosition: "center 50%",
+    video: "/videos/the-han-brunch-reel.mp4",
+    src: "/images/brunch-reel-poster.webp",
+    alt: `Short film of a brunch visit to ${business.name} in Slough`,
+    caption: "A morning at The HAN",
+    objectPosition: "center",
   },
   {
     src: "/images/people-guest.webp",
@@ -68,7 +70,7 @@ const photos = [
 /**
  * Three portraits of the people behind and in front of the pass. On desktop
  * they sit in a row with the middle one dropped for rhythm; on mobile the
- * kitchen shot leads full width with the other two side by side beneath it.
+ * brunch reel leads full width with the other two side by side beneath it.
  */
 export function Gallery() {
   return (
@@ -90,14 +92,24 @@ export function Gallery() {
               key={photo.src}
               className={i === 0 ? "col-span-2 md:col-span-1" : i === 1 ? "md:mt-24" : ""}
             >
-              <Tile
-                src={photo.src}
-                alt={photo.alt}
-                objectPosition={photo.objectPosition}
-                sizes="(max-width: 768px) 100vw, 34vw"
-                className={i === 0 ? "aspect-[4/5] md:aspect-[3/4]" : "aspect-[3/4]"}
-                delay={i * 0.1}
-              />
+              {"video" in photo && photo.video ? (
+                <VideoTile
+                  src={photo.video}
+                  poster={photo.src}
+                  label={photo.alt}
+                  className="aspect-[4/5] md:aspect-[3/4]"
+                  delay={i * 0.1}
+                />
+              ) : (
+                <Tile
+                  src={photo.src}
+                  alt={photo.alt}
+                  objectPosition={photo.objectPosition}
+                  sizes="(max-width: 768px) 100vw, 34vw"
+                  className={i === 0 ? "aspect-[4/5] md:aspect-[3/4]" : "aspect-[3/4]"}
+                  delay={i * 0.1}
+                />
+              )}
               <figcaption className="mt-4 flex items-center gap-3 text-xs uppercase tracking-[0.24em] text-ink/60">
                 <span className="h-px w-6 bg-brass" />
                 {photo.caption}
